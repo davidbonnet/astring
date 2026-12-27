@@ -161,7 +161,7 @@ var ast = acorn.parse(code, {
 })
 // Create empty source map generator
 var map = new sourceMap.SourceMapGenerator({
-  // Source file name must be set and will be used for mappings
+  // Used for mappings without a source on the node's location
   file: 'script.js',
 })
 var formattedCode = generate(ast, {

@@ -181,6 +181,28 @@ test('Source map generation', (assert) => {
   })
 })
 
+test('Source map generation with per-node source files', (assert) => {
+  const ast = parser.parse('first; second; third;', {
+    ecmaVersion,
+    locations: true,
+    sourceFile: 'input.js',
+  })
+  ast.body[1].expression.loc.source = 'other.js'
+  ast.body[2].expression.loc.source = null
+  const sources = []
+
+  generate(ast, {
+    sourceMap: {
+      file: 'output.js',
+      addMapping({ source }) {
+        sources.push(source)
+      },
+    },
+  })
+
+  assert.deepEqual(sources, ['input.js', 'other.js', 'output.js'])
+})
+
 test('Source map generation with comments', (assert) => {
   const dirname = path.join(FIXTURES_FOLDER, 'comment')
   const files = fs.readdirSync(dirname).sort()
