@@ -1117,6 +1117,7 @@ class State {
       this.write =
         setup.output == null ? this.writeAndMap : this.writeToStreamAndMap
       this.sourceMap = setup.sourceMap
+      this.sourceMapFile = setup.sourceMap.file || setup.sourceMap._file
       this.line = 1
       this.column = 0
       this.lineEndSize = this.lineEnd.split('\n').length - 1
@@ -1125,7 +1126,7 @@ class State {
         // Uses the entire state to avoid generating ephemeral objects
         generated: this,
         name: undefined,
-        source: setup.sourceMap.file || setup.sourceMap._file,
+        source: undefined,
       }
     }
   }
@@ -1161,6 +1162,8 @@ class State {
         const { mapping } = this
         mapping.original = node.loc.start
         mapping.name = node.name
+        mapping.source =
+          node.loc.source != null ? node.loc.source : this.sourceMapFile
         this.sourceMap.addMapping(mapping)
       }
       if (
