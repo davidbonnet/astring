@@ -227,6 +227,8 @@ console.log(code === formattedCode ? 'It works!' : 'Something went wrong…')
 
 Astring can easily be extended by updating or passing a custom code `generator`. A code `generator` consists of a mapping of node names and functions that take two arguments: `node` and `state`. The `node` points to the node from which to generate the code and the `state` exposes the `write` method that takes generated code strings.
 
+When generating source maps, write line endings separately from the following indentation or other code. For example, use `state.write(state.lineEnd)` followed by `state.write('   ')` instead of combining them into a single write. This keeps generated line and column positions accurate.
+
 This example shows how to support the `await` keyword which is part of the [asynchronous functions proposal](https://github.com/tc39/ecmascript-asyncawait). The corresponding `AwaitExpression` node is based on [this suggested definition](https://github.com/estree/estree/blob/master/es2017.md).
 
 ```javascript
